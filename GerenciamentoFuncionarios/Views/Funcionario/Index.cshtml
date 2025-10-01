@@ -1,0 +1,23 @@
+﻿@model IEnumerable<GerenciamentoFuncionarios.Models.Funcionario>
+
+<h2>Funcionários</h2>
+<a asp-action="Create">Novo Funcionário</a>
+<table>
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Email</th>
+            <th>Telefone</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var f in Model)
+        {
+            <tr>
+                <td>@f.Nome</td>
+                <td>@f.Email</td>
+                <td>@f.Telefone</td>
+            </tr>
+        }
+    </tbody>
+</table>

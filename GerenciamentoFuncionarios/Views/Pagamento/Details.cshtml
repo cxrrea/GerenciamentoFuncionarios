@@ -1,0 +1,11 @@
+﻿@model GerenciamentoFuncionarios.Models.Pagamento
+
+<h2>Detalhes do Pagamento</h2>
+<div>
+    <p><strong>Id do pagamento:</strong> @Model.Id</p>
+    <p><strong>Id do Funcionario:</strong> @Model.FuncionarioID</p>
+    <p><strong>Data do Pagamento:</strong> @Model.DataPagamento</p>
+    <p><strong>Valor do Pagamento:</strong> @Model.Valor</p>
+
+</div>
+<a asp-action="Index" class="btn btn-secondary">Voltar</a>

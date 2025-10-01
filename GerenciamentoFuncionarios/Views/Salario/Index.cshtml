@@ -1,0 +1,27 @@
+﻿@model IEnumerable<GerenciamentoFuncionarios.Models.Salario>
+
+<h2>Salarios</h2>
+<a asp-action="Create" class="btn btn-primary">Novo Salario</a>
+<table class="table table-striped mt-3">
+    <thead>
+        <tr>
+            <th>Cargo</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.CargoId</td>
+                <td>@item.Valor</td>
+
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Editar</a>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm">Detalhes</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Excluir</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

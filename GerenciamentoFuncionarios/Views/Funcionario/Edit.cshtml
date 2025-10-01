@@ -1,0 +1,12 @@
+﻿@model GerenciamentoFuncionarios.Models.Funcionario
+
+<h2>Editar Funcionário</h2>
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="id" />
+    <label>Nome</label> <input asp-for="Nome" />
+    <label>Email</label> <input asp-for="Email" />
+    <label>Telefone</label> <input asp-for="Telefone" />
+    <label>CargoId</label> <input asp-for="CargoId" />
+    <label>JornadaTrabalhoId</label> <input asp-for="JornadaTrabalhoId" />
+    <button type="submit">Salvar</button>
+</form>
