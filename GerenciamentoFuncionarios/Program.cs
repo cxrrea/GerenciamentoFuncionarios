@@ -1,47 +1,81 @@
-using GerenciamentoFuncionarios.BLL;
+ï»¿using GerenciamentoFuncionarios.BLL;
 using GerenciamentoFuncionarios.DAL;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc.Authorization;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Configuração do DbContext com Supabase
+// ============================================
+// Banco de Dados (Supabase)
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(
-        builder.Configuration.GetConnectionString("DefaultConnection"), // corresponde ao appsettings.json
-        b => b.MigrationsAssembly("GerenciamentoFuncionarios.DAL") // garante que as migrations vão para o DAL
+        builder.Configuration.GetConnectionString("DefaultConnection"),
+        b => b.MigrationsAssembly("GerenciamentoFuncionarios.DAL")
     )
 );
 
-// Registro do repositório genérico
-builder.Services.AddScoped(typeof(Repository<>));
+// ============================================
+//  AutenticaÃ§Ã£o via Cookie
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.LoginPath = "/Auth/Login";           // Redireciona para login
+        options.LogoutPath = "/Auth/Logout";         // Rota de logout
+        options.AccessDeniedPath = "/Auth/Login";    // Se o usuÃ¡rio nÃ£o tiver permissÃ£o
+        options.ExpireTimeSpan = TimeSpan.FromHours(8); // SessÃ£o de 8h
+    });
 
-// Services da BLL
+// ============================================
+//  AutorizaÃ§Ã£o (todas as pÃ¡ginas exigem login por padrÃ£o)
+builder.Services.AddControllersWithViews(options =>
+{
+    var policy = new AuthorizationPolicyBuilder()
+        .RequireAuthenticatedUser()
+        .Build();
+    options.Filters.Add(new AuthorizeFilter(policy));
+});
+
+// ============================================
+// ðŸ”¹ InjeÃ§Ã£o de dependÃªncia (Repos + Services)
+builder.Services.AddScoped(typeof(Repository<>));
 builder.Services.AddScoped<FuncionarioService>();
 builder.Services.AddScoped<CargoService>();
 builder.Services.AddScoped<JornadaTrabalhoService>();
 builder.Services.AddScoped<SalarioService>();
 builder.Services.AddScoped<PagamentoService>();
 
-// Autenticação via Cookie
-builder.Services.AddAuthentication("CookieAuth")
-    .AddCookie("CookieAuth", config =>
-    {
-        config.LoginPath = "/Auth/Login"; // rota de login padrão
-    });
-
-// Controllers + Views (MVC)
-builder.Services.AddControllersWithViews();
-
+// ============================================
+//  ConfiguraÃ§Ã£o do pipeline
 var app = builder.Build();
 
-// Middleware de autenticação e autorização
+if (!app.Environment.IsDevelopment())
+{
+    app.UseExceptionHandler("/Home/Error");
+    app.UseHsts();
+}
+
+app.UseHttpsRedirection();
+app.UseStaticFiles();
+
+app.UseRouting();
+
+// Ordem correta Ã© importante!
 app.UseAuthentication();
 app.UseAuthorization();
 
-// Roteamento padrão
+// ============================================
+// Rotas
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}"
+    pattern: "{controller=Auth}/{action=Login}/{id?}"
 );
+
+app.MapControllerRoute(
+    name: "default",
+    pattern: "{controller=Home}/{action=Dashboard}/{id?}"
+);
+
 
 app.Run();
