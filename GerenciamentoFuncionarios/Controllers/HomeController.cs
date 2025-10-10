@@ -1,32 +1,41 @@
-using System.Diagnostics;
-using GerenciamentoFuncionarios.Models;
+using GerenciamentoFuncionarios.BLL;
+using GerenciamentoFuncionarios.ViewModels;
 using Microsoft.AspNetCore.Mvc;
+using System.Linq;
 
 namespace GerenciamentoFuncionarios.Controllers
 {
     public class HomeController : Controller
     {
-        private readonly ILogger<HomeController> _logger;
+        private readonly FuncionarioService _funcionarioService;
+        private readonly CargoService _cargoService;
+        private readonly PagamentoService _pagamentoService;
 
-        public HomeController(ILogger<HomeController> logger)
+        public HomeController(
+            FuncionarioService funcionarioService,
+            CargoService cargoService,
+            PagamentoService pagamentoService)
         {
-            _logger = logger;
+            _funcionarioService = funcionarioService;
+            _cargoService = cargoService;
+            _pagamentoService = pagamentoService;
         }
 
         public IActionResult Index()
         {
-            return View();
-        }
+            var funcionarios = _funcionarioService.Listar();
+            var cargos = _cargoService.Listar();
+            var pagamentos = _pagamentoService.Listar();
 
-        public IActionResult Privacy()
-        {
-            return View();
-        }
+            var viewModel = new DashboardViewModel
+            {
+                TotalFuncionarios = funcionarios.Count(),
+                TotalCargos = cargos.Count(),
+                TotalPagamentos = pagamentos.Count(),
+                TotalValorPago = pagamentos.Sum(p => p.Valor)
+            };
 
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
-        {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+            return View(viewModel);
         }
     }
 }

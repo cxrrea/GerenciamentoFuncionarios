@@ -1,7 +1,46 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model GerenciamentoFuncionarios.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Gereciamento de Colaboradores</h1>
+<div class="container mt-4">
+    <h2 class="mb-4">📊 Dashboard</h2>
+
+    <div class="row text-center">
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title text-secondary">Funcionários</h5>
+                    <h3 class="card-text text-primary">@Model.TotalFuncionarios</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title text-secondary">Cargos</h5>
+                    <h3 class="card-text text-success">@Model.TotalCargos</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title text-secondary">Pagamentos</h5>
+                    <h3 class="card-text text-warning">@Model.TotalPagamentos</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title text-secondary">Valor Pago (R$)</h5>
+                    <h3 class="card-text text-danger">@Model.TotalValorPago.ToString("N2")</h3>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
