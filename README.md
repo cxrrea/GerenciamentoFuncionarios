@@ -25,7 +25,7 @@ Permite realizar o **cadastro, edição, exclusão e listagem** de funcionários
 
 - **ASP.NET Core 8.0**  
 - **Entity Framework Core**  
-- **SQL Server**  
+- **PostgreSQL (Supabase Cloud)**  
 - **C#**  
 - **Bootstrap 5**  
 - **HTML5 / CSS3 / JavaScript**  
